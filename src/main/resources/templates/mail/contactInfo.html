@@ -1,0 +1,32 @@
+<html>
+<body>
+
+<br>
+<b>Namn:</b> <span th:text="${contactInfo.name}">contactInfo</span><br>
+<b>Email:</b> <span th:text="${contactInfo.email}">contactInfo</span><br>
+<b>Telefon:</b> <span th:text="${contactInfo.phone}">contactInfo</span><br><br>
+<b>Ämne:</b> <span th:text="${contactInfo.subject}">contactInfo</span><br>
+<b>Meddelande:</b> <span th:text="${contactInfo.content}">contactInfo</span><br>
+<br>
+<b>Kategori:</b> <span th:text="${contactInfo.contactInfoType}">contactInfo</span><br>
+<b>Underkategori:</b> <span th:text="${contactInfo.contactInfoSubType}">contactInfo</span><br>
+
+
+<br>
+<b>Ärende inskickat via: </b> <span th:text="${fromApp != null and fromApp ? 'Appen' : 'Webben'}">contactInfo</span>
+
+<div th:if="${contactInfo.attachments != null and contactInfo.attachments.size() > 0}">
+    <br>
+    <span th:each="attachment : ${contactInfo.attachments}">
+        <b>Bilaga:</b> <a th:href="${attachment.url}" th:text="${attachment.filename}">attachment</a><br>
+    </span>
+</div>
+<br>
+<div th:if="${contactInfo.imageUrls != null and contactInfo.imageUrls.size() > 0}">
+    <br>
+    <span th:each="imageUrl : ${contactInfo.imageUrls}">
+          <b>Bilaga:</b> <a th:href="${imageUrl}" th:text="${imageUrl}">attachment</a><br>
+      </span>
+</div>
+</body>
+</html>
