@@ -1,14 +1,11 @@
 package se.hitract.service;
 
-import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.scheduling.annotation.Async;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.Context;
 import se.hitract.model.*;
 import se.hitract.model.enums.LANGUAGE;
-import se.hitract.model.enums.PRODUCT_TYPE;
 import se.hitract.service.mail.dto.ContactInfoMailDTO;
 import se.hitract.service.mail.dto.MailRequestDTO;
 import se.hitract.service.util.HashIdUtil;
@@ -16,17 +13,12 @@ import se.hitract.service.util.HashIdUtil;
 import java.util.*;
 
 @Service
+@RequiredArgsConstructor
 public class MailContentBuilderService {
 
-    @Autowired private TemplateEngine templateEngine;
-    @Autowired private PropertiesService propertiesService;
-    @Autowired private QrCodeService qrCodeService;
-
-    public String build() {
-        Context context = new Context();
-        return templateEngine.process("mail/signup", context);
-    }
-
+    private final TemplateEngine templateEngine;
+    private final PropertiesService propertiesService;
+    private final QrCodeService qrCodeService;
 
     public String sendSpecialMail(String firstName) {
         Context context = new Context();

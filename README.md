@@ -1,8 +1,8 @@
-# Hitract Mail Sender Microservice
+# Mail Sender Microservice
 
 ## 1. Overview
 
-The Hitract Mail Sender is a specialized microservice responsible for handling all email-related operations within the Hitract ecosystem. It is designed to be a scalable, resilient, and decoupled component that consumes email requests from a message queue, processes them, and dispatches them through the Mailgun API.
+The Mail Sender is a specialized microservice responsible for handling all email-related operations within any microservice ecosystem. It is designed to be a scalable, resilient, and decoupled component that consumes email requests from a message queue, processes them, and dispatches them through the Mailgun API.
 
 This service leverages modern Java features, including virtual threads, to ensure high throughput and efficient handling of asynchronous email tasks. It supports a wide variety of email types, from transactional confirmations and notifications to marketing campaigns and system alerts.
 
@@ -62,7 +62,7 @@ This service leverages modern Java features, including virtual threads, to ensur
 1.  **Clone the repository:**
     ```bash
     git clone <repository-url>
-    cd hitract-mail-sender-microservice
+    cd mail-sender-microservice
     ```
 
 2.  **Configure Environment Variables:**
@@ -134,8 +134,7 @@ Interaction with this service is primarily done via the message queue. The main 
     "name": "John Doe",
     "email": "john.doe@example.com",
     "message": "Hello, I have a question."
-  },
-  // Other fields as needed by the mailType...
+  }
 }
 ```
 

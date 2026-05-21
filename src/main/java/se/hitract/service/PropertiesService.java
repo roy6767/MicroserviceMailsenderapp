@@ -4,7 +4,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
-
 public class PropertiesService {
 
     @Value("${app.version}")
@@ -12,31 +11,6 @@ public class PropertiesService {
 
     @Value("${app.environment:DEV}")
     private String environment;
-
-    @Value("${runRedisImports:true}")
-    private boolean runRedisImports;
-
-    @Value("${queue.enable:true}")
-    private boolean queueEnable;
-
-    @Value("${rqueue.scheduler.polling.interval:5000}") // NEW: Added this
-    private long rqueuePollingInterval;
-
-    @Value("${rqueue.retry.default.backoff:5000}") // NEW: Added this
-    private long rqueueBackoff;
-
-
-    public long getRqueuePollingInterval() {
-        return rqueuePollingInterval;
-    }
-
-    public long getRqueueBackoff() {
-        return rqueueBackoff;
-    }
-
-    public boolean getQueueEnable() {
-        return queueEnable;
-    }
 
     public String getVersion() {
         return version;
@@ -57,10 +31,4 @@ public class PropertiesService {
     public boolean isDev() {
         return "DEV".equalsIgnoreCase(environment);
     }
-
-    public boolean runRedisImports() {
-        return runRedisImports;
-    }
-
-
 }
